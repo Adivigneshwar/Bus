@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CampusRide - Navy Blue & White College Theme */
+    --background: 210 20% 98%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    /* Navy Blue Primary */
+    --primary: 215 50% 23%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light Blue Secondary */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 50% 23%;
+
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 20% 45%;
+
+    /* Accent - Lighter Navy */
+    --accent: 215 45% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Alert Red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success Green */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning Amber */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 215 50% 23%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - keeping defaults */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(215 50% 23%) 0%, hsl(215 45% 30%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(215 50% 23%) 0%, hsl(215 50% 28%) 100%);
+    --gradient-alert: linear-gradient(135deg, hsl(0 72% 51%) 0%, hsl(0 72% 45%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 50% 23% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 50% 23% / 0.1), 0 2px 4px -2px hsl(215 50% 23% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 50% 23% / 0.1), 0 4px 6px -4px hsl(215 50% 23% / 0.1);
+    --shadow-card: 0 4px 20px -2px hsl(215 50% 23% / 0.12);
+  }
+
+  .dark {
+    --background: 220 30% 10%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 30% 13%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 30% 13%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 210 100% 70%;
+    --primary-foreground: 220 30% 10%;
+
+    --secondary: 217 33% 20%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 33% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 25%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 210 100% 70%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .bus-number-hero {
+    @apply text-7xl sm:text-8xl md:text-9xl font-black tracking-tight;
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 20px hsl(215 50% 23% / 0.2);
+  }
+
+  .bus-number-hero-light {
+    @apply text-7xl sm:text-8xl md:text-9xl font-black tracking-tight text-primary-foreground;
+    text-shadow: 0 2px 10px hsl(0 0% 0% / 0.2);
+  }
+
+  .status-card {
+    @apply rounded-2xl p-6 shadow-lg;
+    box-shadow: var(--shadow-card);
+  }
+
+  .alert-banner {
+    @apply rounded-xl p-4 bg-destructive text-destructive-foreground;
+    background: var(--gradient-alert);
+  }
+
+  .nav-tab {
+    @apply flex-1 py-3 px-4 text-sm font-medium transition-all duration-200;
+  }
+
+  .nav-tab-active {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .nav-tab-inactive {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+  }
+
+  .pin-input {
+    @apply w-14 h-14 text-center text-2xl font-bold rounded-xl border-2 border-input bg-background;
+    @apply focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+  }
+
+  .pulse-dot {
+    @apply relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-success animate-ping opacity-75;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
